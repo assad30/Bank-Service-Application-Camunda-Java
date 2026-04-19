@@ -1,17 +1,16 @@
-# Maven
+# Build
 target/
 
-# Compiled files
+# Compiled
 *.class
 
 # Logs
 *.log
 
-# IDE (IntelliJ, VS Code)
+# DB
+*.mv.db
+
+# IDE
 .idea/
 *.iml
 .vscode/
-
-# OS files
-.DS_Store
-Thumbs.db
