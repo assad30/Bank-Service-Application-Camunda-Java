@@ -1,0 +1,54 @@
+{
+  "components": [
+    {
+      "text": "<h1><em>Pleas take a look in your mobile phone</em></h1>\n<h2><em>find the validation sms code and put it into form field</em></h2>\n",
+      "label": "Text view",
+      "type": "text",
+      "layout": {
+        "row": "Row_0q1ajdc",
+        "columns": null
+      },
+      "id": "Field_1uervkd"
+    },
+    {
+      "label": "Your validation code from SMS :",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0ch1185",
+        "columns": 10
+      },
+      "id": "Field_0188117",
+      "key": "textfield_h5p8g",
+      "appearance": {
+        "prefixAdorner": "{{sendMobileCode}}"
+      }
+    },
+    {
+      "label": "Tell your validation code to bank worker",
+      "type": "number",
+      "layout": {
+        "row": "Row_1c4ryib",
+        "columns": 10
+      },
+      "id": "Field_0qrb3u9",
+      "key": "obtainedMobileCode",
+      "description": "Enter your code in format XXXXXX",
+      "validate": {
+        "required": true,
+        "min": 0,
+        "max": 999999
+      },
+      "defaultValue": 0,
+      "decimalDigits": 0
+    }
+  ],
+  "type": "default",
+  "id": "Form_1gdokn8",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.22.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.21.0",
+  "schemaVersion": 16
+}

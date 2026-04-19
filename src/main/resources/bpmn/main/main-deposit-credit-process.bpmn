@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="Definitions_0fr9mxs" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.10.0">
+  <bpmn:process id="MainDepositCreditProcess" name="MainDepositCreditProcess" isExecutable="true" camunda:historyTimeToLive="180">
+    <bpmn:startEvent id="StartEvent_1" name="MainDepositCreditStartEven">
+      <bpmn:outgoing>Flow_0x2dq1o</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:endEvent id="EndEvent_0x6ir2l">
+      <bpmn:incoming>Flow_06sdztt</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="GoingToBankId" name="Going to Bank" camunda:formKey="camunda-forms:/form/way-to-get-to-the-bank.form">
+      <bpmn:incoming>Flow_0x2dq1o</bpmn:incoming>
+      <bpmn:outgoing>Flow_0gis09w</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_0x2dq1o" sourceRef="StartEvent_1" targetRef="GoingToBankId" />
+    <bpmn:exclusiveGateway id="Gateway_04ithhm" name="Taxi or Walk ?">
+      <bpmn:incoming>Flow_0gis09w</bpmn:incoming>
+      <bpmn:outgoing>Flow_12qum1a</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1e6zpho</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_0gis09w" sourceRef="GoingToBankId" targetRef="Gateway_04ithhm" />
+    <bpmn:sequenceFlow id="Flow_12qum1a" name="Taxi" sourceRef="Gateway_04ithhm" targetRef="PayForTheTaxi">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${transportMode=='taxi'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:serviceTask id="PayForTheTaxi" name="Pay for the taxi" camunda:delegateExpression="${taxiPaymentDelegate}">
+      <bpmn:incoming>Flow_12qum1a</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ovx9vz</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_1e6zpho" name="Walk" sourceRef="Gateway_04ithhm" targetRef="GetTicketInQueueMachineId">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${transportMode=='walk'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1ovx9vz" sourceRef="PayForTheTaxi" targetRef="GetTicketInQueueMachineId" />
+    <bpmn:userTask id="GetTicketInQueueMachineId" name="GetTicketInQueueMachine" camunda:formKey="camunda-forms:/form/queue-machine.form">
+      <bpmn:incoming>Flow_1e6zpho</bpmn:incoming>
+      <bpmn:incoming>Flow_1ovx9vz</bpmn:incoming>
+      <bpmn:outgoing>Flow_1eiqdho</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_1osr8nb" name="Deposit or Credit">
+      <bpmn:incoming>Flow_1eiqdho</bpmn:incoming>
+      <bpmn:outgoing>Flow_1yeqxi9</bpmn:outgoing>
+      <bpmn:outgoing>Flow_113qw0s</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_1eiqdho" sourceRef="GetTicketInQueueMachineId" targetRef="Gateway_1osr8nb" />
+    <bpmn:sequenceFlow id="Flow_1yeqxi9" name="Ticket deposit" sourceRef="Gateway_1osr8nb" targetRef="DepositOpeningProcessId">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${ticket=='deposit'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_113qw0s" name="Ticket Credit" sourceRef="Gateway_1osr8nb" targetRef="CreditObtaniningProcessId">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${ticket=='credit'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:callActivity id="DepositOpeningProcessId" name="OpenDeposit" calledElement="DepositOpening">
+      <bpmn:extensionElements>
+        <camunda:in variables="all" />
+        <camunda:out variables="all" />
+        <camunda:in businessKey="#{execution.processBusinessKey}" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1yeqxi9</bpmn:incoming>
+      <bpmn:outgoing>Flow_1v8hums</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="CreditObtaniningProcessId" name="Get a credit" calledElement="CreditObtaining">
+      <bpmn:extensionElements>
+        <camunda:in variables="all" />
+        <camunda:out variables="all" />
+        <camunda:in businessKey="#{execution.processBusinessKey}" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_113qw0s</bpmn:incoming>
+      <bpmn:outgoing>Flow_1sk98rb</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="Gateway_1snjnmd">
+      <bpmn:incoming>Flow_1v8hums</bpmn:incoming>
+      <bpmn:incoming>Flow_1sk98rb</bpmn:incoming>
+      <bpmn:outgoing>Flow_1maz5v8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_1v8hums" sourceRef="DepositOpeningProcessId" targetRef="Gateway_1snjnmd" />
+    <bpmn:sequenceFlow id="Flow_1sk98rb" sourceRef="CreditObtaniningProcessId" targetRef="Gateway_1snjnmd" />
+    <bpmn:callActivity id="ActivityRoadToHomeId" name="RoadToHome" calledElement="GoingHome">
+      <bpmn:extensionElements>
+        <camunda:in variables="all" />
+        <camunda:out variables="all" />
+        <camunda:in businessKey="#{execution.processBusinessKey}" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1maz5v8</bpmn:incoming>
+      <bpmn:outgoing>Flow_06sdztt</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:sequenceFlow id="Flow_1maz5v8" sourceRef="Gateway_1snjnmd" targetRef="ActivityRoadToHomeId" />
+    <bpmn:sequenceFlow id="Flow_06sdztt" sourceRef="ActivityRoadToHomeId" targetRef="EndEvent_0x6ir2l" />
+    <bpmn:subProcess id="Activity_1xt5440" name="Run out of the bank since client is criminal and doesn&#39;t to be caught by the police" triggeredByEvent="true">
+      <bpmn:scriptTask id="Activity_043iksh" name="Run out of the bank" scriptFormat="JavaScript" camunda:resource="script/run-out-of-the-bank-script.js">
+        <bpmn:incoming>Flow_04lfmxl</bpmn:incoming>
+        <bpmn:outgoing>Flow_1s9cbdx</bpmn:outgoing>
+      </bpmn:scriptTask>
+      <bpmn:endEvent id="ClientIsCriminalEndEventId" name="Client is criminal end event">
+        <bpmn:incoming>Flow_1s9cbdx</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_1s9cbdx" sourceRef="Activity_043iksh" targetRef="ClientIsCriminalEndEventId" />
+      <bpmn:sequenceFlow id="Flow_04lfmxl" sourceRef="ClientIsCriminalStartErrorId" targetRef="Activity_043iksh" />
+      <bpmn:startEvent id="ClientIsCriminalStartErrorId" name="Client is criminal start error">
+        <bpmn:outgoing>Flow_04lfmxl</bpmn:outgoing>
+        <bpmn:errorEventDefinition id="ErrorEventDefinition_0ftse3u" errorRef="Error_1qgtbqp" />
+      </bpmn:startEvent>
+    </bpmn:subProcess>
+    <bpmn:subProcess id="Activity_1v58y23" name="Go Home after opertaion sudden interaction" triggeredByEvent="true">
+      <bpmn:startEvent id="EventSuddenOperationInterptionErrorStartId" name="Event Sudden Operation Interption Error Start">
+        <bpmn:outgoing>Flow_1rw2b5c</bpmn:outgoing>
+        <bpmn:errorEventDefinition id="ErrorEventDefinition_1yztbc2" errorRef="Error_0pjw018" />
+      </bpmn:startEvent>
+      <bpmn:sequenceFlow id="Flow_1rw2b5c" sourceRef="EventSuddenOperationInterptionErrorStartId" targetRef="RoadToHomeAfterExceptionId" />
+      <bpmn:callActivity id="RoadToHomeAfterExceptionId" name="RoadToHomeAfterException" calledElement="GoingHome">
+        <bpmn:extensionElements>
+          <camunda:in businessKey="#{execution.processBusinessKey}" />
+          <camunda:in variables="all" />
+          <camunda:out variables="all" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_1rw2b5c</bpmn:incoming>
+        <bpmn:outgoing>Flow_1ygahm2</bpmn:outgoing>
+      </bpmn:callActivity>
+      <bpmn:endEvent id="EventSuddenOperationInterptionErrorEndId" name="EventSuddenOperationInterptionErrorEnd">
+        <bpmn:incoming>Flow_1ygahm2</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_1ygahm2" sourceRef="RoadToHomeAfterExceptionId" targetRef="EventSuddenOperationInterptionErrorEndId" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="Activity_0r18t91" name="Go Home after opertaion sudden interaction" triggeredByEvent="true">
+      <bpmn:startEvent id="EventNoMoreDepositsErrorStartId" name="Event sudden operation interption error when no more deposit start">
+        <bpmn:outgoing>Flow_038mpvx</bpmn:outgoing>
+        <bpmn:errorEventDefinition id="ErrorEventDefinition_1sj6t61" errorRef="Error_1n8rvno" />
+      </bpmn:startEvent>
+      <bpmn:endEvent id="EventSuddenOperationInterruptionErrorWhenNoMoreDepositsEndId" name="EventSuddenOperationInterptionErrorWhenNoMoreDepositEnd">
+        <bpmn:incoming>Flow_0vagi7d</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:callActivity id="RoadToHomeAfterNoMoreDepositException" name="RoadToHomeAfterNoMoreDepositException" calledElement="GoingHome">
+        <bpmn:extensionElements>
+          <camunda:in businessKey="#{execution.processBusinessKey}" />
+          <camunda:in variables="all" />
+          <camunda:out variables="all" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_038mpvx</bpmn:incoming>
+        <bpmn:outgoing>Flow_0vagi7d</bpmn:outgoing>
+      </bpmn:callActivity>
+      <bpmn:sequenceFlow id="Flow_038mpvx" sourceRef="EventNoMoreDepositsErrorStartId" targetRef="RoadToHomeAfterNoMoreDepositException" />
+      <bpmn:sequenceFlow id="Flow_0vagi7d" sourceRef="RoadToHomeAfterNoMoreDepositException" targetRef="EventSuddenOperationInterruptionErrorWhenNoMoreDepositsEndId" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="Activity_0y87qz0" name="Go Home after opertaion sudden interaction when not enough money" triggeredByEvent="true">
+      <bpmn:startEvent id="EventNotEnoughMoneyErrorStratId" name="Event not enough money error strat">
+        <bpmn:outgoing>Flow_07fahm7</bpmn:outgoing>
+        <bpmn:errorEventDefinition id="ErrorEventDefinition_0qvbov7" errorRef="Error_161cuh8" />
+      </bpmn:startEvent>
+      <bpmn:endEvent id="EventSuddenOperationInterruptionErrorWhenNotEnoughMoneyEndId" name="EventSuddenOperationInterptionErrorWhenNotEnoughMoneyEnd">
+        <bpmn:incoming>Flow_0ly8onm</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:callActivity id="Activity_0jlvj4c" name="RoadToHomeAfterNotEnoughMoneyException" calledElement="GoingHome">
+        <bpmn:extensionElements>
+          <camunda:in businessKey="#{execution.processBusinessKey}" />
+          <camunda:in variables="all" />
+          <camunda:out variables="all" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_07fahm7</bpmn:incoming>
+        <bpmn:outgoing>Flow_0ly8onm</bpmn:outgoing>
+      </bpmn:callActivity>
+      <bpmn:sequenceFlow id="Flow_07fahm7" sourceRef="EventNotEnoughMoneyErrorStratId" targetRef="Activity_0jlvj4c" />
+      <bpmn:sequenceFlow id="Flow_0ly8onm" sourceRef="Activity_0jlvj4c" targetRef="EventSuddenOperationInterruptionErrorWhenNotEnoughMoneyEndId" />
+    </bpmn:subProcess>
+    <bpmn:textAnnotation id="TextAnnotation_1cvajrg">
+      <bpmn:text>Camunda form 
+- choose transport to the bank (walking or taxi ?)</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_06cky5k" associationDirection="None" sourceRef="GoingToBankId" targetRef="TextAnnotation_1cvajrg" />
+    <bpmn:textAnnotation id="TextAnnotation_0ylb2tz">
+      <bpmn:text>If taxi then reduce money from wallet</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_1lfhgdp" associationDirection="None" sourceRef="PayForTheTaxi" targetRef="TextAnnotation_0ylb2tz" />
+    <bpmn:textAnnotation id="TextAnnotation_1fvjybx">
+      <bpmn:text>Choose ticket in queue machine deposit or credit</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_148ojgg" associationDirection="None" sourceRef="GetTicketInQueueMachineId" targetRef="TextAnnotation_1fvjybx" />
+    <bpmn:textAnnotation id="TextAnnotation_1h19juk">
+      <bpmn:text>Provide of deposit opening</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_070h87k" associationDirection="None" sourceRef="DepositOpeningProcessId" targetRef="TextAnnotation_1h19juk" />
+    <bpmn:textAnnotation id="TextAnnotation_02swpq9">
+      <bpmn:text>Process of credit ontaining</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_0f08xca" associationDirection="None" sourceRef="CreditObtaniningProcessId" targetRef="TextAnnotation_02swpq9" />
+    <bpmn:textAnnotation id="TextAnnotation_0h9plkf">
+      <bpmn:text>Choose transport to going to home after bank</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_11lu8lo" associationDirection="None" sourceRef="ActivityRoadToHomeId" targetRef="TextAnnotation_0h9plkf" />
+  </bpmn:process>
+  <bpmn:error id="Error_0wrn10x" name="CLIENT_IS_CRIMINAL_ERROR" errorCode="CLIENT_IS_CRIMINAL_ERROR" />
+  <bpmn:error id="Error_0pjw018" name="SUDDEN_OPERATION_INTERRUPTION_ERROR" errorCode="SUDDEN_OPERATION_INTERRUPTION_ERROR" camunda:errorMessage="SUDDEN_OPERATION_INTERRUPTION_ERROR" />
+  <bpmn:error id="Error_1qgtbqp" name="CLIENT_IS_CRIMINAL_ERROR" errorCode="CLIENT_IS_CRIMINAL_ERROR" camunda:errorMessage="CLIENT_IS_CRIMINAL_ERROR" />
+  <bpmn:error id="Error_1bdwvyt" name="Error_092ngjf" />
+  <bpmn:error id="Error_161cuh8" name="NOT_ENOUGH_MONEY" errorCode="NOT_ENOUGH_MONEY" camunda:errorMessage="NOT_ENOUGH_MONEY" />
+  <bpmn:error id="Error_1n8rvno" name="NO_MORE_DEPOSITS_TO_OPEN" errorCode="NO_MORE_DEPOSITS_TO_OPEN" camunda:errorMessage="NO_MORE_DEPOSITS_TO_OPEN" />
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="MainDepositCreditProcess">
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1">
+        <dc:Bounds x="152" y="399" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="128" y="442" width="88" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_0x6ir2l_di" bpmnElement="EndEvent_0x6ir2l">
+        <dc:Bounds x="2132" y="386" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0n38y5z_di" bpmnElement="GoingToBankId" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="320" y="377" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_04ithhm_di" bpmnElement="Gateway_04ithhm" isMarkerVisible="true">
+        <dc:Bounds x="535" y="392" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="528" y="449" width="69" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0n6t3e3_di" bpmnElement="PayForTheTaxi" bioc:stroke="#6b3c00" bioc:fill="#ffe0b2" color:background-color="#ffe0b2" color:border-color="#6b3c00">
+        <dc:Bounds x="740" y="240" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1lvc11y_di" bpmnElement="GetTicketInQueueMachineId" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
+        <dc:Bounds x="910" y="376" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1osr8nb_di" bpmnElement="Gateway_1osr8nb" isMarkerVisible="true">
+        <dc:Bounds x="1105" y="391" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1166" y="409" width="84" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1kidi96_di" bpmnElement="DepositOpeningProcessId" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="1380" y="232" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_195tt7a_di" bpmnElement="CreditObtaniningProcessId" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="1389" y="510" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1snjnmd_di" bpmnElement="Gateway_1snjnmd" isMarkerVisible="true">
+        <dc:Bounds x="1625" y="392" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0c1nrt6_di" bpmnElement="ActivityRoadToHomeId" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="1870" y="364" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_14k434o_di" bpmnElement="Activity_1xt5440" isExpanded="true">
+        <dc:Bounds x="960" y="1130" width="580" height="170" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_01pcbgz_di" bpmnElement="Activity_043iksh" bioc:stroke="#5b176d" bioc:fill="#e1bee7" color:background-color="#e1bee7" color:border-color="#5b176d">
+        <dc:Bounds x="1160" y="1190" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0uri4c5_di" bpmnElement="ClientIsCriminalEndEventId">
+        <dc:Bounds x="1392" y="1212" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1370" y="1255" width="81" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0taccnz_di" bpmnElement="ClientIsCriminalStartErrorId" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="1000" y="1212" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="981" y="1255" width="81" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1s9cbdx_di" bpmnElement="Flow_1s9cbdx">
+        <di:waypoint x="1260" y="1230" />
+        <di:waypoint x="1392" y="1230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_04lfmxl_di" bpmnElement="Flow_04lfmxl">
+        <di:waypoint x="1036" y="1230" />
+        <di:waypoint x="1160" y="1230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Activity_074p9bs_di" bpmnElement="Activity_1v58y23" isExpanded="true">
+        <dc:Bounds x="964" y="830" width="580" height="200" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0fdrsgo_di" bpmnElement="EventSuddenOperationInterptionErrorStartId" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="1004" y="912" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="985" y="955" width="74" height="53" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0wanxgj_di" bpmnElement="RoadToHomeAfterExceptionId" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="1174" y="890" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1nrmdwc_di" bpmnElement="EventSuddenOperationInterptionErrorEndId">
+        <dc:Bounds x="1406" y="912" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1382" y="955" width="88" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1rw2b5c_di" bpmnElement="Flow_1rw2b5c">
+        <di:waypoint x="1040" y="930" />
+        <di:waypoint x="1174" y="930" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ygahm2_di" bpmnElement="Flow_1ygahm2">
+        <di:waypoint x="1274" y="930" />
+        <di:waypoint x="1406" y="930" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="BPMNShape_0qiyigb" bpmnElement="Activity_0r18t91" isExpanded="true">
+        <dc:Bounds x="260" y="830" width="580" height="200" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_07r7ueu" bpmnElement="EventNoMoreDepositsErrorStartId" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="300" y="912" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="284" y="955" width="73" height="66" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1r3ql8b" bpmnElement="EventSuddenOperationInterruptionErrorWhenNoMoreDepositsEndId">
+        <dc:Bounds x="702" y="912" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="678" y="955" width="88" height="53" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_0jv2yzq" bpmnElement="RoadToHomeAfterNoMoreDepositException" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="470" y="890" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_1tymb3q" bpmnElement="Flow_038mpvx">
+        <di:waypoint x="336" y="930" />
+        <di:waypoint x="470" y="930" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_1yexccq" bpmnElement="Flow_0vagi7d">
+        <di:waypoint x="570" y="930" />
+        <di:waypoint x="702" y="930" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="BPMNShape_1gr06wi" bpmnElement="Activity_0y87qz0" isExpanded="true">
+        <dc:Bounds x="1630" y="830" width="580" height="200" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1tr282l" bpmnElement="EventNotEnoughMoneyErrorStratId" bioc:stroke="#831311" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#831311">
+        <dc:Bounds x="1670" y="912" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1648" y="955" width="87" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1xriymc" bpmnElement="EventSuddenOperationInterruptionErrorWhenNotEnoughMoneyEndId">
+        <dc:Bounds x="2072" y="912" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2048" y="955" width="88" height="53" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_19w4hzk" bpmnElement="Activity_0jlvj4c" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="1840" y="890" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_10a9p7g" bpmnElement="Flow_07fahm7">
+        <di:waypoint x="1706" y="930" />
+        <di:waypoint x="1840" y="930" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_0z278ip" bpmnElement="Flow_0ly8onm">
+        <di:waypoint x="1940" y="930" />
+        <di:waypoint x="2072" y="930" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="TextAnnotation_1cvajrg_di" bpmnElement="TextAnnotation_1cvajrg">
+        <dc:Bounds x="240" y="230" width="100" height="83.99553680419922" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_0ylb2tz_di" bpmnElement="TextAnnotation_0ylb2tz">
+        <dc:Bounds x="660" y="95" width="100" height="55" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_1fvjybx_di" bpmnElement="TextAnnotation_1fvjybx">
+        <dc:Bounds x="840" y="530" width="100" height="70" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_1h19juk_di" bpmnElement="TextAnnotation_1h19juk">
+        <dc:Bounds x="1360" y="80" width="99.99458220323571" height="40.48582995951417" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_02swpq9_di" bpmnElement="TextAnnotation_02swpq9">
+        <dc:Bounds x="1330" y="660" width="99.99458220323571" height="40.48582995951417" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_0h9plkf_di" bpmnElement="TextAnnotation_0h9plkf">
+        <dc:Bounds x="1870" y="210" width="99.99458220323571" height="70.1724269933868" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0x2dq1o_di" bpmnElement="Flow_0x2dq1o">
+        <di:waypoint x="188" y="417" />
+        <di:waypoint x="320" y="417" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0gis09w_di" bpmnElement="Flow_0gis09w">
+        <di:waypoint x="420" y="417" />
+        <di:waypoint x="535" y="417" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="472" y="249" width="12" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12qum1a_di" bpmnElement="Flow_12qum1a">
+        <di:waypoint x="560" y="392" />
+        <di:waypoint x="560" y="280" />
+        <di:waypoint x="740" y="280" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="565" y="333" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1e6zpho_di" bpmnElement="Flow_1e6zpho">
+        <di:waypoint x="585" y="417" />
+        <di:waypoint x="748" y="417" />
+        <di:waypoint x="748" y="416" />
+        <di:waypoint x="910" y="416" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="682" y="404" width="24" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ovx9vz_di" bpmnElement="Flow_1ovx9vz">
+        <di:waypoint x="840" y="280" />
+        <di:waypoint x="960" y="280" />
+        <di:waypoint x="960" y="376" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1eiqdho_di" bpmnElement="Flow_1eiqdho">
+        <di:waypoint x="1010" y="416" />
+        <di:waypoint x="1105" y="416" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1yeqxi9_di" bpmnElement="Flow_1yeqxi9">
+        <di:waypoint x="1130" y="391" />
+        <di:waypoint x="1130" y="272" />
+        <di:waypoint x="1380" y="272" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1136" y="333" width="68" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_113qw0s_di" bpmnElement="Flow_113qw0s">
+        <di:waypoint x="1130" y="441" />
+        <di:waypoint x="1130" y="550" />
+        <di:waypoint x="1389" y="550" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1140" y="493" width="62" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1v8hums_di" bpmnElement="Flow_1v8hums">
+        <di:waypoint x="1480" y="272" />
+        <di:waypoint x="1650" y="272" />
+        <di:waypoint x="1650" y="392" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1sk98rb_di" bpmnElement="Flow_1sk98rb">
+        <di:waypoint x="1489" y="550" />
+        <di:waypoint x="1650" y="550" />
+        <di:waypoint x="1650" y="442" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1maz5v8_di" bpmnElement="Flow_1maz5v8">
+        <di:waypoint x="1675" y="417" />
+        <di:waypoint x="1870" y="417" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_06sdztt_di" bpmnElement="Flow_06sdztt">
+        <di:waypoint x="1970" y="404" />
+        <di:waypoint x="2132" y="404" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_06cky5k_di" bpmnElement="Association_06cky5k">
+        <di:waypoint x="351" y="377" />
+        <di:waypoint x="322" y="314" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_1lfhgdp_di" bpmnElement="Association_1lfhgdp">
+        <di:waypoint x="771" y="240" />
+        <di:waypoint x="729" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_148ojgg_di" bpmnElement="Association_148ojgg">
+        <di:waypoint x="938" y="456" />
+        <di:waypoint x="898" y="530" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_070h87k_di" bpmnElement="Association_070h87k">
+        <di:waypoint x="1425" y="232" />
+        <di:waypoint x="1413" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_0f08xca_di" bpmnElement="Association_0f08xca">
+        <di:waypoint x="1420" y="590" />
+        <di:waypoint x="1387" y="660" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_11lu8lo_di" bpmnElement="Association_11lu8lo">
+        <di:waypoint x="1920" y="364" />
+        <di:waypoint x="1920" y="280" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:tns="http://bpmn.io/schema/bpmn" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:yaoqiang="http://bpmn.sourceforge.net" id="Definitions_1m1spq4" name="" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.10.0" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL http://bpmn.sourceforge.net/schemas/BPMN20.xsd">
+  <bpmn:process id="GoingHome" name="GoingHome" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_0ur0xyz</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_0ur0xyz" sourceRef="StartEvent_1" targetRef="ChooseTransportToHomeId" />
+    <bpmn:endEvent id="Event_1iozh1x">
+      <bpmn:incoming>Flow_1au60yt</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1au60yt" sourceRef="Activity_1bpmgua" targetRef="Event_1iozh1x" />
+    <bpmn:scriptTask id="Activity_1bpmgua" name="Going Home Process" scriptFormat="JavaScript">
+      <bpmn:incoming>Flow_1e2qj37</bpmn:incoming>
+      <bpmn:outgoing>Flow_1au60yt</bpmn:outgoing>
+      <bpmn:script>var client = execution.getVariable('client');
+var transport= execution.getVariable('transport');
+
+print("Client : "+client.name+ " going home by "+transport+" !");</bpmn:script>
+    </bpmn:scriptTask>
+    <bpmn:sequenceFlow id="Flow_1e2qj37" sourceRef="ChooseTransportToHomeId" targetRef="Activity_1bpmgua" />
+    <bpmn:businessRuleTask id="ChooseTransportToHomeId" name="Choose transport to home" camunda:asyncBefore="true" camunda:resultVariable="transport" camunda:decisionRef="choose-transport-to-home-dmn" camunda:mapDecisionResult="singleEntry">
+      <bpmn:incoming>Flow_0ur0xyz</bpmn:incoming>
+      <bpmn:outgoing>Flow_1e2qj37</bpmn:outgoing>
+    </bpmn:businessRuleTask>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="GoingHome">
+      <bpmndi:BPMNShape id="Event_1iozh1x_di" bpmnElement="Event_1iozh1x">
+        <dc:Bounds x="682" y="99" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1lzsrr4_di" bpmnElement="Activity_1bpmgua" bioc:stroke="#5b176d" bioc:fill="#e1bee7" color:background-color="#e1bee7" color:border-color="#5b176d">
+        <dc:Bounds x="480" y="77" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1">
+        <dc:Bounds x="152" y="99" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0mvg394_di" bpmnElement="ChooseTransportToHomeId" bioc:stroke="#205022" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#205022">
+        <dc:Bounds x="270" y="77" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1au60yt_di" bpmnElement="Flow_1au60yt">
+        <di:waypoint x="580" y="117" />
+        <di:waypoint x="682" y="117" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1e2qj37_di" bpmnElement="Flow_1e2qj37">
+        <di:waypoint x="370" y="117" />
+        <di:waypoint x="480" y="117" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ur0xyz_di" bpmnElement="Flow_0ur0xyz">
+        <di:waypoint x="188" y="117" />
+        <di:waypoint x="270" y="117" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,35 @@
+{
+  "components": [
+    {
+      "values": [
+        {
+          "label": "Deposit",
+          "value": "deposit"
+        },
+        {
+          "label": "Credit",
+          "value": "credit"
+        }
+      ],
+      "label": "Deposit or Credit",
+      "type": "select",
+      "layout": {
+        "row": "Row_1wwhi5z",
+        "columns": null
+      },
+      "id": "Field_068pvis",
+      "key": "ticket",
+      "description": "Deposit or Credit",
+      "defaultValue": "deposit"
+    }
+  ],
+  "type": "default",
+  "id": "Form_12k5g50",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.22.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.21.0",
+  "schemaVersion": 16
+}

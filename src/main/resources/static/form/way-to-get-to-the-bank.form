@@ -1,0 +1,54 @@
+{
+  "components": [
+    {
+      "values": [
+        {
+          "label": "taxi",
+          "value": "taxi"
+        },
+        {
+          "label": "walk",
+          "value": "walk"
+        }
+      ],
+      "label": "Taxi or Walk",
+      "type": "radio",
+      "layout": {
+        "row": "Row_00n1dke",
+        "columns": 10
+      },
+      "id": "Field_08mhegt",
+      "key": "transportMode",
+      "description": "Taxi or Walk",
+      "validate": {
+        "required": true
+      },
+      "defaultValue": "walk"
+    },
+    {
+      "label": "Cost of Taxi",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1df166j",
+        "columns": 8
+      },
+      "id": "Field_16ny11u",
+      "key": "taxiCost",
+      "description": "Cost of Taxi to drving to bank",
+      "defaultValue": "0.0",
+      "validate": {
+        "required": true,
+        "pattern": "^(?:0|[0-9][0-9]*)\\.[0-9]+$"
+      }
+    }
+  ],
+  "type": "default",
+  "id": "Form_14yc0cs",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.22.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.21.0",
+  "schemaVersion": 16
+}

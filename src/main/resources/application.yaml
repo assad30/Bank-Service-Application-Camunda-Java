@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: bank-service-application
+
+  datasource:
+    url: jdbc:h2:file:./camunda-h2-database
+
+camunda:
+  bpm:
+    admin-user:
+      id: demo
+      password: demo
+
+    default-serialization-format: application/json
+
+    generic-properties:
+      properties:
+        historyTimeToLive: P1D
+
+logging:
+  level:
+    org.camunda.bpm.engine: INFO
+    org.camunda.bpm: INFO

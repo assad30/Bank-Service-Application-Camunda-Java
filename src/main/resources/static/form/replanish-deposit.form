@@ -1,0 +1,68 @@
+{
+  "components": [
+    {
+      "text": "<h1><em>Please enter count of money you want to deposit replenish</em>",
+      "label": "Text view",
+      "type": "text",
+      "layout": {
+        "row": "Row_06hf4na",
+        "columns": null
+      },
+      "id": "Field_0ygvo7s"
+    },
+    {
+      "label": "Money on client wallet",
+      "type": "number",
+      "layout": {
+        "row": "Row_0yzsnzg",
+        "columns": 10
+      },
+      "id": "Field_1e7y099",
+      "key": "number_nev5ms",
+      "appearance": {
+        "prefixAdorner": "{{client.wallet.moneyCount}}"
+      },
+      "readonly": true
+    },
+    {
+      "label": "Minimal require sum to depsot replenish",
+      "type": "number",
+      "layout": {
+        "row": "Row_0k11zqn",
+        "columns": 10
+      },
+      "id": "Field_0ow5e0z",
+      "key": "number_k095ml",
+      "appearance": {
+        "prefixAdorner": "{{preparedDepositContract.minimalSum}}"
+      },
+      "readonly": true
+    },
+    {
+      "label": "Count of money you want to replensih",
+      "type": "number",
+      "layout": {
+        "row": "Row_0n03np7",
+        "columns": 8
+      },
+      "id": "Field_1425dt6",
+      "key": "paidMoney",
+      "defaultValue": 11.11,
+      "decimalDigits": 2,
+      "validate": {
+        "required": true,
+        "min": 0,
+        "max": 999999
+      }
+    }
+  ],
+  "type": "default",
+  "id": "Form_1gdokn8",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.22.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.21.0",
+  "schemaVersion": 16
+}

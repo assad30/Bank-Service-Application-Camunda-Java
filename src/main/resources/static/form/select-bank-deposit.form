@@ -1,0 +1,58 @@
+{
+  "components": [
+    {
+      "label": "Deposits",
+      "type": "table",
+      "layout": {
+        "row": "Row_0a79gi9",
+        "columns": null
+      },
+      "rowCount": 10,
+      "columns": [
+        {
+          "label": "name",
+          "key": "name"
+        },
+        {
+          "label": "minimalSum",
+          "key": "minimalSum"
+        },
+        {
+          "label": "currency",
+          "key": "currency"
+        },
+        {
+          "label": "termInMonth",
+          "key": "termInMonth"
+        },
+        {
+          "label": "percentage",
+          "key": "percentage"
+        }
+      ],
+      "id": "Field_0xbs9hs",
+      "dataSource": "=bankDeposits"
+    },
+    {
+      "label": "Deposit",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1fmj77e",
+        "columns": 5
+      },
+      "id": "Field_0o4lrfa",
+      "key": "depositName",
+      "description": "Enter Deposit name (Optional)",
+      "defaultValue": "Early-Spring"
+    }
+  ],
+  "type": "default",
+  "id": "Form_0iki0li",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.22.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.21.0",
+  "schemaVersion": 16
+}

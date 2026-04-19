@@ -1,0 +1,35 @@
+{
+  "components": [
+    {
+      "text": "Please sign the contract if you want",
+      "label": "Text view",
+      "type": "text",
+      "layout": {
+        "row": "Row_0q1ajdc",
+        "columns": null
+      },
+      "id": "Field_1uervkd"
+    },
+    {
+      "label": "Sign contract",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_100tgi3",
+        "columns": null
+      },
+      "id": "Field_1p3g8r7",
+      "key": "isContractSigned",
+      "description": "Please click the checkebox to sign the contract",
+      "defaultValue": true
+    }
+  ],
+  "type": "default",
+  "id": "Form_1gdokn8",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.22.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.21.0",
+  "schemaVersion": 16
+}

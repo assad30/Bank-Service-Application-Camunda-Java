@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" id="choose-transport-to-home-dmn-generalId" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.22.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.19.0">
+  <decision id="choose-transport-to-home-dmn" name="Choose transport to home dmn">
+    <decisionTable id="DecisionTable_0b3vqca">
+      <input id="Input_1" label="Which way of going home ?">
+        <inputExpression id="InputExpression_1" typeRef="double" expressionLanguage="javascript">
+          <text>var money = Number(client.wallet.moneyCount);
+
+print("money in wallet as for now is : "+money);
+
+money;</text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" label="Desired transport" name="transport" typeRef="string" biodi:width="191.99777221679688">
+        <outputValues id="UnaryTests_01jz786">
+          <text>"walking","metro","taxi","rentCar","cityBus"</text>
+        </outputValues>
+      </output>
+      <rule id="DecisionRule_0ek5mic">
+        <description>Client has no money:-)</description>
+        <inputEntry id="UnaryTests_1bc8v2m">
+          <text>&lt;=10</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1d7591u">
+          <text>"walking"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1htbywy">
+        <description>Client is going home on the city bus</description>
+        <inputEntry id="UnaryTests_09pvmjl">
+          <text>]10..20]</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1ci18h5">
+          <text>"cityBus"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0ti9wjw">
+        <description>Client is going home on the metro</description>
+        <inputEntry id="UnaryTests_0p0q6mp">
+          <text>]20..30]</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1glqkla">
+          <text>"metro"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_02nmmkp">
+        <description>Client is going home on the taxi</description>
+        <inputEntry id="UnaryTests_1tyjqut">
+          <text>]30..40]</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1r9p4ap">
+          <text>"taxi"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1xkrm5s">
+        <description>Client is going home on the rent car</description>
+        <inputEntry id="UnaryTests_1cvq04g">
+          <text>&gt;40</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1wm39yz">
+          <text>"rentCar"</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape dmnElementRef="choose-transport-to-home-dmn">
+        <dc:Bounds height="80" width="180" x="150" y="80" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

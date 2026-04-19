@@ -1,0 +1,1128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:tns="http://bpmn.io/schema/bpmn" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:yaoqiang="http://bpmn.sourceforge.net" id="Definitions_1m1spq4" name="" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.10.0" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL http://bpmn.sourceforge.net/schemas/BPMN20.xsd">
+  <bpmn:error id="Error_057tpna" name="SUDDEN_OPERATION_INTERRUPTION_ERROR" errorCode="SUDDEN_OPERATION_INTERRUPTION_ERROR" />
+  <bpmn:error id="Error_1s812ck" name="CLIENT_IS_CRIMINAL_ERROR" errorCode="CLIENT_IS_CRIMINAL_ERROR" />
+  <bpmn:error id="Error_1pzgxah" name="NO_MORE_DEPOSITS_TO_OPEN" errorCode="NO_MORE_DEPOSITS_TO_OPEN" />
+  <bpmn:error id="Error_0ofhxgn" name="NOT_ENOUGH_MONEY" errorCode="NOT_ENOUGH_MONEY" />
+  <bpmn:message id="Message_0tpns9q" name="message_successes_sms_verification" />
+  <bpmn:message id="Message_3ktng1b" name="message_failed_sms_verification" />
+  <bpmn:collaboration id="Collaboration_19hmksb" isClosed="false">
+    <bpmn:extensionElements>
+      <yaoqiang:description />
+      <yaoqiang:pageFormat height="841.8897637795276" imageableHeight="831.8897637795276" imageableWidth="588.1102362204724" imageableX="5.0" imageableY="5.0" orientation="0" width="598.1102362204724" />
+      <yaoqiang:page background="#FFFFFF" horizontalCount="5" verticalCount="2" />
+    </bpmn:extensionElements>
+    <bpmn:participant id="DepositOpeningId" name="Deposit Opening" processRef="DepositOpening">
+      <bpmn:participantMultiplicity />
+    </bpmn:participant>
+    <bpmn:textAnnotation id="TextAnnotation_03hsn1g">
+      <bpmn:text>1. Check if client has a passport if not throw as Error. since passport required.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="TextAnnotation_01ddrie">
+      <bpmn:text>1.Create and provide list of deposits.
+2. set them to execution variable</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="TextAnnotation_1vz3fsb">
+      <bpmn:text>1. Client Reads the deposit list.
+2. Choose the prefered deposit</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="TextAnnotation_050f7ck">
+      <bpmn:text>1. Check if during client is already client of our bank.
+2. Set checking� result to boolean vat</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="TextAnnotation_0sd8xf5">
+      <bpmn:text>1. Client wanted by police� 2. Is client in the banks black list 2. Is client passport valid</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="TextAnnotation_07bim7o">
+      <bpmn:text>1. Check if client wanted by police.
+2. Set result to boolean execution variable</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="TextAnnotation_1ksded5">
+      <bpmn:text>Notify Client about failure to go home</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="TextAnnotation_1ib82ip">
+      <bpmn:text>1. In case client criminal�
+- bank worker call to police station</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="TextAnnotation_0l17rz5">
+      <bpmn:text>Start sms verification</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="TextAnnotation_1nu909h">
+      <bpmn:text>1. Increase count of deposit choosing
+2. Check if count is equal to deposit list size
+3. Save count to execution variable</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="TextAnnotation_0uemr2w">
+      <bpmn:text>1.Check if� chosen client deposit is present in bank deposit list�
+2. Get an empty contact
+3. Fill deposit contact by client data</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="TextAnnotation_1el7si5">
+      <bpmn:text>1. Client sign / not sign the contract</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_196ljbl" associationDirection="None" sourceRef="DepositChoosingCountId" targetRef="TextAnnotation_1nu909h" />
+    <bpmn:association id="Association_13kmgu2" associationDirection="None" sourceRef="ReadAndSignContractId" targetRef="TextAnnotation_1el7si5" />
+    <bpmn:association id="Association_0wyzcg3" associationDirection="None" sourceRef="DocumentPrepareId" targetRef="TextAnnotation_0uemr2w" />
+    <bpmn:association id="Association_19gq5zy" associationDirection="None" sourceRef="startVerificationSmsDelegateId" targetRef="TextAnnotation_0l17rz5" />
+    <bpmn:association id="Association_1ab4e7t" associationDirection="None" sourceRef="FailedValidationError" targetRef="TextAnnotation_1ksded5" />
+    <bpmn:association id="Association_0a3iie6" associationDirection="None" sourceRef="ClientParticulerValidationId" targetRef="TextAnnotation_07bim7o" />
+    <bpmn:association id="Association_01qh2ko" associationDirection="None" sourceRef="ClientFullValidationId" targetRef="TextAnnotation_0sd8xf5" />
+    <bpmn:association id="Association_1ew6hmn" associationDirection="None" sourceRef="Activity_090nt68" targetRef="TextAnnotation_050f7ck" />
+    <bpmn:association id="Association_1s3vmsa" associationDirection="None" sourceRef="DepositListProvidingId" targetRef="TextAnnotation_01ddrie" />
+    <bpmn:association id="Association_0rg9nqs" associationDirection="None" sourceRef="passportProvidingID" targetRef="TextAnnotation_03hsn1g" />
+    <bpmn:textAnnotation id="TextAnnotation_05nmami">
+      <bpmn:text>1. Client� enter count of money� he wants to replanish</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_1tlkwmy" associationDirection="None" sourceRef="CountOfMoneyToReplanishID" targetRef="TextAnnotation_05nmami" />
+    <bpmn:textAnnotation id="TextAnnotation_0zj5k8z">
+      <bpmn:text>1. Bank worker counting transferred by client money�
+2. Put money to the safe</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_1vinjp3" associationDirection="None" sourceRef="MoneyCountVerificationId" targetRef="TextAnnotation_0zj5k8z" />
+    <bpmn:textAnnotation id="TextAnnotation_1fblng1">
+      <bpmn:text>1. Finish deposit opening process .
+2 Signal to start 2� congrats process</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_1h1t65p" associationDirection="None" sourceRef="SignalToFinishDepositProcessId" targetRef="TextAnnotation_1fblng1" />
+  </bpmn:collaboration>
+  <bpmn:process id="DepositOpening" name="DepositOpeningName" processType="None" isClosed="false" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_1vrlmn0">
+      <bpmn:lane id="Lane_04msffu" name="Client">
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>passportProvidingID</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_1izzoac</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ReadAndSignContractId</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_166qpya</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>DepositChoosingCountId</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1rdbft1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>DepositChoosingId</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1qucjaq</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>DepositChoosingCountStartLinkId</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ErrorPassportShouldBePresentHandleID</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ErrorNoMoreDepositHandleId</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ErrorNoMoreDepositThrowId</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>DepositReplenishmentId</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ErrorNotEnougthMoneyHandleID1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ErrorNotEnougthMoneyID1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>CountOfMoneyToReplanishID</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_00le6xb</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_0d54981" name="BankWorker">
+        <bpmn:flowNodeRef>DepositListProvidingId</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_090nt68</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GatewayIsNewClient</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_0uokwlf</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ClientFullValidationId</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ClientParticulerValidationId</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GatewayIsSuccessValidationId</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GatewayIsClientCreminalId</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>FailedValidationError</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>startVerificationSmsDelegateId</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndVarlificationSmsDelegateId</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>DocumentPrepareId</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1hbjt8x</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>DepositChoosingCountEndLinkId</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>DepositChoosingCountStartLinkId</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>MoneyCountVerificationId</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ErrorNotEnoughMoneyHandleID2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ErrorNotEnoughMoneyId2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SignalToFinishDepositProcessId</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>CallThePoliceId</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ClientIsCriminalErrorId</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:sequenceFlow id="Flow_0uytd33" name="yes" sourceRef="Gateway_1qucjaq" targetRef="DepositChoosingCountStartLinkId">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${execution.hasVariable("depositChoosingCount") &amp;&amp; depositChoosingCount &gt; 0}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0wugmfv" name="Yes" sourceRef="Gateway_1rdbft1" targetRef="Gateway_1qucjaq">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${execution.hasVariable("depositName") &amp;&amp; depositName !=null}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0nq1guq" name="No" sourceRef="Gateway_1rdbft1" targetRef="Event_00le6xb">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${!execution.hasVariable("depositName") || depositName ==null || depositName ==""}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0475by8" sourceRef="DepositChoosingId" targetRef="Gateway_1rdbft1" />
+    <bpmn:sequenceFlow id="Flow_0cvolxq" sourceRef="ErrorNoMoreDepositHandleId" targetRef="ErrorNoMoreDepositThrowId" />
+    <bpmn:sequenceFlow id="Flow_0d8o8yh" sourceRef="DepositChoosingCountId" targetRef="DepositChoosingId" />
+    <bpmn:sequenceFlow id="Flow_004awq8" name="no" sourceRef="Gateway_166qpya" targetRef="DepositChoosingCountId" />
+    <bpmn:sequenceFlow id="Flow_19xbd5m" name="yes" sourceRef="Gateway_166qpya" targetRef="DepositReplenishmentId">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${isContractSigned==true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0zedlge" sourceRef="ReadAndSignContractId" targetRef="Gateway_166qpya" />
+    <bpmn:sequenceFlow id="Flow_16zxjqc" sourceRef="DocumentPrepareId" targetRef="ReadAndSignContractId" />
+    <bpmn:sequenceFlow id="Flow_1puubfd" sourceRef="DepositChoosingCountEndLinkId" targetRef="DocumentPrepareId" />
+    <bpmn:sequenceFlow id="Flow_1d6b1cf" sourceRef="EndVarlificationSmsDelegateId" targetRef="DocumentPrepareId" />
+    <bpmn:sequenceFlow id="Flow_1qxlux1" sourceRef="startVerificationSmsDelegateId" targetRef="EndVarlificationSmsDelegateId" />
+    <bpmn:sequenceFlow id="Flow_05ty2ug" sourceRef="CallThePoliceId" targetRef="ClientIsCriminalErrorId" />
+    <bpmn:sequenceFlow id="Flow_0sbmzso" name="no" sourceRef="GatewayIsClientCreminalId" targetRef="FailedValidationError">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${!isCriminal}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1ayt4rg" name="yes" sourceRef="GatewayIsClientCreminalId" targetRef="CallThePoliceId">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${isCriminal}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1a8srxs" name="yes" sourceRef="GatewayIsSuccessValidationId" targetRef="startVerificationSmsDelegateId">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${isValidUser}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1wjuwcz" sourceRef="GatewayIsSuccessValidationId" targetRef="GatewayIsClientCreminalId" />
+    <bpmn:sequenceFlow id="Flow_058wao2" sourceRef="Gateway_0uokwlf" targetRef="GatewayIsSuccessValidationId" />
+    <bpmn:sequenceFlow id="Flow_1tbjlcm" sourceRef="ClientParticulerValidationId" targetRef="Gateway_0uokwlf" />
+    <bpmn:sequenceFlow id="Flow_1pcjgo2" sourceRef="ClientFullValidationId" targetRef="Gateway_0uokwlf" />
+    <bpmn:sequenceFlow id="Flow_1lhhoew" name="yes" sourceRef="GatewayIsNewClient" targetRef="ClientParticulerValidationId">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${isExistingUser}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0m1b2nx" name="no" sourceRef="GatewayIsNewClient" targetRef="ClientFullValidationId" />
+    <bpmn:sequenceFlow id="Flow_1xvnetq" sourceRef="Activity_090nt68" targetRef="GatewayIsNewClient" />
+    <bpmn:sequenceFlow id="Flow_0bogpft" name="no" sourceRef="Gateway_1qucjaq" targetRef="Activity_090nt68" />
+    <bpmn:sequenceFlow id="Flow_04wawef" sourceRef="DepositListProvidingId" targetRef="DepositChoosingId" />
+    <bpmn:sequenceFlow id="Flow_1i1ac5c" sourceRef="ErrorPassportShouldBePresentHandleID" targetRef="Event_1izzoac" />
+    <bpmn:sequenceFlow id="Flow_0pcc334" sourceRef="passportProvidingID" targetRef="DepositListProvidingId" />
+    <bpmn:sequenceFlow id="Flow_0ue1bl3" sourceRef="StartEvent_1" targetRef="passportProvidingID" />
+    <bpmn:boundaryEvent id="ErrorNoMoreDepositHandleId" name="Error no more deposit handle" attachedToRef="DepositChoosingCountId">
+      <bpmn:outgoing>Flow_0cvolxq</bpmn:outgoing>
+      <bpmn:outputSet />
+      <bpmn:errorEventDefinition id="ErrorEventDefinition_1m4r25v" errorRef="Error_1pzgxah" />
+    </bpmn:boundaryEvent>
+    <bpmn:boundaryEvent id="ErrorPassportShouldBePresentHandleID" name="Error passport should be present handle" attachedToRef="passportProvidingID">
+      <bpmn:outgoing>Flow_1i1ac5c</bpmn:outgoing>
+      <bpmn:outputSet />
+      <bpmn:errorEventDefinition id="ErrorEventDefinition_1dcr6kb" errorRef="Error_057tpna" />
+    </bpmn:boundaryEvent>
+    <bpmn:subProcess id="Activity_1hbjt8x" name="Intermediate throw sub process - from SMS validation to Main process" triggeredByEvent="true">
+      <bpmn:startEvent id="StartFailedVerificationSmsMessageId" name="Event intermediate sudden operation interrption error start" isInterrupting="false">
+        <bpmn:outgoing>Flow_13ur9ms</bpmn:outgoing>
+        <bpmn:outputSet />
+        <bpmn:messageEventDefinition id="MessageEventDefinition_15tvj1a" messageRef="Message_3ktng1b" />
+      </bpmn:startEvent>
+      <bpmn:sequenceFlow id="Flow_13ur9ms" sourceRef="StartFailedVerificationSmsMessageId" targetRef="Activity_0ujovry" />
+      <bpmn:scriptTask id="Activity_0ujovry" name="Intermediate print task" scriptFormat="JavaScript">
+        <bpmn:incoming>Flow_13ur9ms</bpmn:incoming>
+        <bpmn:outgoing>Flow_04n3d5b</bpmn:outgoing>
+        <bpmn:script>print('the error has thrown from sms verification process to main process')</bpmn:script>
+      </bpmn:scriptTask>
+      <bpmn:sequenceFlow id="Flow_04n3d5b" sourceRef="Activity_0ujovry" targetRef="EndFailedVerificationSmsErrorId" />
+      <bpmn:endEvent id="EndFailedVerificationSmsErrorId" name="End error from sms verification to main process">
+        <bpmn:incoming>Flow_04n3d5b</bpmn:incoming>
+        <bpmn:inputSet />
+        <bpmn:errorEventDefinition id="ErrorEventDefinition_0gyd0o7" errorRef="Error_057tpna" />
+      </bpmn:endEvent>
+    </bpmn:subProcess>
+    <bpmn:intermediateCatchEvent id="DepositChoosingCountEndLinkId" name="DepositChoosingCountLink" camunda:asyncBefore="true">
+      <bpmn:outgoing>Flow_1puubfd</bpmn:outgoing>
+      <bpmn:outputSet />
+      <bpmn:linkEventDefinition id="LinkEventDefinition_0o8cz0e" name="DepositChoosingCountLink" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateThrowEvent id="DepositChoosingCountStartLinkId" name="DepositChoosingCountLink">
+      <bpmn:incoming>Flow_0uytd33</bpmn:incoming>
+      <bpmn:inputSet />
+      <bpmn:linkEventDefinition id="LinkEventDefinition_12r6y7w" name="DepositChoosingCountLink" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:exclusiveGateway id="Gateway_1qucjaq" name="is another deposit selected" default="Flow_0bogpft">
+      <bpmn:incoming>Flow_0wugmfv</bpmn:incoming>
+      <bpmn:outgoing>Flow_0bogpft</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0uytd33</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="DepositChoosingId" name="Take a look from deposit list and choose on of them" implementation="##unspecified" camunda:formKey="camunda-forms:/form/select-bank-deposit.form">
+      <bpmn:incoming>Flow_04wawef</bpmn:incoming>
+      <bpmn:incoming>Flow_0d8o8yh</bpmn:incoming>
+      <bpmn:outgoing>Flow_0475by8</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_1rdbft1" name="is deposit selected">
+      <bpmn:incoming>Flow_0475by8</bpmn:incoming>
+      <bpmn:outgoing>Flow_0nq1guq</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0wugmfv</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="ErrorNoMoreDepositThrowId" name="Error no more deposit throw">
+      <bpmn:incoming>Flow_0cvolxq</bpmn:incoming>
+      <bpmn:inputSet />
+      <bpmn:errorEventDefinition id="ErrorEventDefinition_09s9sz6" errorRef="Error_1pzgxah" />
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="DepositChoosingCountId" name="Count of deposit choosing" implementation="##WebService" camunda:delegateExpression="${depositChoosingCountDelegate}">
+      <bpmn:incoming>Flow_004awq8</bpmn:incoming>
+      <bpmn:outgoing>Flow_0d8o8yh</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_166qpya" name="Is Contract Signed" default="Flow_004awq8">
+      <bpmn:incoming>Flow_0zedlge</bpmn:incoming>
+      <bpmn:outgoing>Flow_19xbd5m</bpmn:outgoing>
+      <bpmn:outgoing>Flow_004awq8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="ReadAndSignContractId" name="Read and sign contract" implementation="##unspecified" camunda:formKey="camunda-forms:/form/contact-signing.form">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputOutput>
+            <camunda:outputParameter name="isContractSigned" />
+          </camunda:inputOutput>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_16zxjqc</bpmn:incoming>
+      <bpmn:outgoing>Flow_0zedlge</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="DocumentPrepareId" name="Prepare required to sign document" implementation="##WebService" camunda:delegateExpression="${documentPrepareDelegate}">
+      <bpmn:incoming>Flow_1d6b1cf</bpmn:incoming>
+      <bpmn:incoming>Flow_1puubfd</bpmn:incoming>
+      <bpmn:outgoing>Flow_16zxjqc</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:receiveTask id="EndVarlificationSmsDelegateId" name="EndVarlificationSmsDelegate" implementation="##WebService" messageRef="Message_0tpns9q">
+      <bpmn:incoming>Flow_1qxlux1</bpmn:incoming>
+      <bpmn:outgoing>Flow_1d6b1cf</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:sendTask id="startVerificationSmsDelegateId" name="StartVerificationSmsDelegate" implementation="##WebService" camunda:delegateExpression="${startVerificationSmsDelegate}">
+      <bpmn:incoming>Flow_1a8srxs</bpmn:incoming>
+      <bpmn:outgoing>Flow_1qxlux1</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="FailedValidationError" name="Sudden operation interruption error">
+      <bpmn:incoming>Flow_0sbmzso</bpmn:incoming>
+      <bpmn:inputSet />
+      <bpmn:errorEventDefinition id="ErrorEventDefinition_1scbzgh" errorRef="Error_057tpna" />
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="GatewayIsClientCreminalId" name="Is Client Creminal">
+      <bpmn:incoming>Flow_1wjuwcz</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ayt4rg</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0sbmzso</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="GatewayIsSuccessValidationId" name="is client successfully passed validation" default="Flow_1wjuwcz">
+      <bpmn:incoming>Flow_058wao2</bpmn:incoming>
+      <bpmn:outgoing>Flow_1wjuwcz</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1a8srxs</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="ClientParticulerValidationId" name="Perform particuler customer validation" implementation="##WebService" camunda:delegateExpression="${clientParticularValidationDelegate}">
+      <bpmn:incoming>Flow_1lhhoew</bpmn:incoming>
+      <bpmn:outgoing>Flow_1tbjlcm</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="ClientFullValidationId" name="Perform full customer validation" implementation="##WebService" camunda:delegateExpression="${clientFullValidationDelegate}">
+      <bpmn:incoming>Flow_0m1b2nx</bpmn:incoming>
+      <bpmn:outgoing>Flow_1pcjgo2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_0uokwlf">
+      <bpmn:incoming>Flow_1pcjgo2</bpmn:incoming>
+      <bpmn:incoming>Flow_1tbjlcm</bpmn:incoming>
+      <bpmn:outgoing>Flow_058wao2</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="GatewayIsNewClient" name="is it existing client?" default="Flow_0m1b2nx">
+      <bpmn:incoming>Flow_1xvnetq</bpmn:incoming>
+      <bpmn:outgoing>Flow_0m1b2nx</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1lhhoew</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Activity_090nt68" name="Checking is it new client or existing one" implementation="##WebService" camunda:delegateExpression="${clientExistingCheckingDelegate}">
+      <bpmn:incoming>Flow_0bogpft</bpmn:incoming>
+      <bpmn:outgoing>Flow_1xvnetq</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="DepositListProvidingId" name="Provide List of deposits" implementation="##WebService" camunda:delegateExpression="${depositListProvidingDelegate}">
+      <bpmn:incoming>Flow_0pcc334</bpmn:incoming>
+      <bpmn:outgoing>Flow_04wawef</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Event_1izzoac">
+      <bpmn:incoming>Flow_1i1ac5c</bpmn:incoming>
+      <bpmn:inputSet />
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="passportProvidingID" name="Provide a passport" camunda:asyncBefore="true" implementation="##WebService" camunda:delegateExpression="${passportProvidingDelegate}">
+      <bpmn:incoming>Flow_0ue1bl3</bpmn:incoming>
+      <bpmn:outgoing>Flow_0pcc334</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_0ue1bl3</bpmn:outgoing>
+      <bpmn:outputSet />
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="DepositReplenishmentId" name="Check if client has enough money to deposit replenishment" implementation="##WebService" camunda:delegateExpression="${depositReplenishmentDelegate}">
+      <bpmn:incoming>Flow_19xbd5m</bpmn:incoming>
+      <bpmn:outgoing>Flow_0mkkuur</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:boundaryEvent id="ErrorNotEnougthMoneyHandleID1" name="Error not enought money handle 1" attachedToRef="DepositReplenishmentId">
+      <bpmn:outgoing>Flow_1k6are7</bpmn:outgoing>
+      <bpmn:outputSet />
+      <bpmn:errorEventDefinition id="ErrorEventDefinition_137gkmp" errorRef="Error_0ofhxgn" />
+    </bpmn:boundaryEvent>
+    <bpmn:sequenceFlow id="Flow_1k6are7" sourceRef="ErrorNotEnougthMoneyHandleID1" targetRef="ErrorNotEnougthMoneyID1" />
+    <bpmn:endEvent id="ErrorNotEnougthMoneyID1" name="Error not enought money  1">
+      <bpmn:incoming>Flow_1k6are7</bpmn:incoming>
+      <bpmn:inputSet />
+      <bpmn:errorEventDefinition id="ErrorEventDefinition_1p8h94f" errorRef="Error_0ofhxgn" />
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0mkkuur" sourceRef="DepositReplenishmentId" targetRef="CountOfMoneyToReplanishID" />
+    <bpmn:userTask id="CountOfMoneyToReplanishID" name="Choose how much money you want to replanish" implementation="##unspecified" camunda:formKey="camunda-forms:/form/replanish-deposit.form">
+      <bpmn:incoming>Flow_0mkkuur</bpmn:incoming>
+      <bpmn:outgoing>Flow_1jt43yy</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_1jt43yy" sourceRef="CountOfMoneyToReplanishID" targetRef="MoneyCountVerificationId" />
+    <bpmn:sequenceFlow id="Flow_0kboy1c" sourceRef="ErrorNotEnoughMoneyHandleID2" targetRef="ErrorNotEnoughMoneyId2" />
+    <bpmn:serviceTask id="MoneyCountVerificationId" name="Verify money count." implementation="##WebService" camunda:delegateExpression="${moneyCountVerificationDelegate}">
+      <bpmn:incoming>Flow_1jt43yy</bpmn:incoming>
+      <bpmn:outgoing>Flow_0l5mehb</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:boundaryEvent id="ErrorNotEnoughMoneyHandleID2" name="Error not enough money handle 2" attachedToRef="MoneyCountVerificationId">
+      <bpmn:outgoing>Flow_0kboy1c</bpmn:outgoing>
+      <bpmn:outputSet />
+      <bpmn:errorEventDefinition id="ErrorEventDefinition_0lebbs3" errorRef="Error_0ofhxgn" />
+    </bpmn:boundaryEvent>
+    <bpmn:endEvent id="ErrorNotEnoughMoneyId2" name="Error not enough money 2">
+      <bpmn:incoming>Flow_0kboy1c</bpmn:incoming>
+      <bpmn:inputSet />
+      <bpmn:errorEventDefinition id="ErrorEventDefinition_0czlgnf" errorRef="Error_0ofhxgn" />
+    </bpmn:endEvent>
+    <bpmn:endEvent id="SignalToFinishDepositProcessId" name="Signal to finish deposit process">
+      <bpmn:incoming>Flow_0l5mehb</bpmn:incoming>
+      <bpmn:inputSet />
+      <bpmn:signalEventDefinition id="SignalEventDefinition_1b090r2" signalRef="Signal_39g7pn6">
+        <bpmn:extensionElements>
+          <camunda:in sourceExpression="${execution.getVariable(&#39;client&#39;).getName()}" target="clientName" />
+          <camunda:in sourceExpression="${execution.getVariable(&#39;ticket&#39;)}" target="ticket" />
+        </bpmn:extensionElements>
+      </bpmn:signalEventDefinition>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0l5mehb" sourceRef="MoneyCountVerificationId" targetRef="SignalToFinishDepositProcessId" />
+    <bpmn:endEvent id="Event_00le6xb">
+      <bpmn:incoming>Flow_0nq1guq</bpmn:incoming>
+      <bpmn:inputSet />
+    </bpmn:endEvent>
+    <bpmn:scriptTask id="CallThePoliceId" name="Call to police" scriptFormat="JavaScript" camunda:resource="script/call-to-police-script.js">
+      <bpmn:incoming>Flow_1ayt4rg</bpmn:incoming>
+      <bpmn:outgoing>Flow_05ty2ug</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:endEvent id="ClientIsCriminalErrorId" name="Client is criminal error">
+      <bpmn:incoming>Flow_05ty2ug</bpmn:incoming>
+      <bpmn:inputSet />
+      <bpmn:errorEventDefinition id="ErrorEventDefinition_0l9rxnk" errorRef="Error_1s812ck" />
+    </bpmn:endEvent>
+    <bpmn:association id="Association_1huqt8q" associationDirection="None" sourceRef="DepositChoosingId" targetRef="TextAnnotation_1vz3fsb" />
+    <bpmn:textAnnotation id="TextAnnotation_1h5ffy4">
+      <bpmn:text>Leave the bank</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_1cc9sgv" associationDirection="None" sourceRef="Event_00le6xb" targetRef="TextAnnotation_1h5ffy4" />
+    <bpmn:association id="Association_0o4xfoh" associationDirection="None" sourceRef="CallThePoliceId" targetRef="TextAnnotation_1ib82ip" />
+  </bpmn:process>
+  <bpmn:signal id="Signal_39g7pn6" name="Signal_success_process_finishing" />
+  <bpmndi:BPMNDiagram id="Yaoqiang_Diagram-Collaboration_19hmksb" name="Untitled Diagram" resolution="96">
+    <bpmndi:BPMNPlane bpmnElement="Collaboration_19hmksb">
+      <bpmndi:BPMNShape id="Yaoqiang-DepositOpeningId" bpmnElement="DepositOpeningId" isHorizontal="true" isExpanded="true">
+        <dc:Bounds x="155" y="52" width="4415" height="1138" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="160.19" y="559" width="24.62" height="124" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-Lane_0d54981" bpmnElement="Lane_0d54981" isHorizontal="true" isExpanded="true">
+        <dc:Bounds x="185" y="573" width="4385" height="617" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="190.19" y="835.5" width="24.62" height="92" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-Lane_04msffu" bpmnElement="Lane_04msffu" isHorizontal="true" isExpanded="true">
+        <dc:Bounds x="185" y="52" width="4385" height="521" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="190.19" y="289" width="24.62" height="47" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-CallThePoliceId" bpmnElement="CallThePoliceId">
+        <dc:Bounds x="2125" y="883" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2142" y="914.68" width="66" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-ClientIsCriminalErrorId" bpmnElement="ClientIsCriminalErrorId">
+        <dc:Bounds x="2357" y="908" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2337" y="954" width="81" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-Activity_1hbjt8x" bpmnElement="Activity_1hbjt8x" isExpanded="true">
+        <dc:Bounds x="3271" y="910" width="430" height="230" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3286" y="915" width="345" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-StartFailedVerificationSmsMessageId" bpmnElement="StartFailedVerificationSmsMessageId">
+        <dc:Bounds x="3311" y="992" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3191" y="1057.66" width="284" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-Activity_0ujovry" bpmnElement="Activity_0ujovry">
+        <dc:Bounds x="3411" y="970" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3417" y="994.18" width="88" height="35.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-EndFailedVerificationSmsErrorId" bpmnElement="EndFailedVerificationSmsErrorId">
+        <dc:Bounds x="3563" y="997" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3545" y="1050" width="78" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_13ur9ms" bpmnElement="Flow_13ur9ms">
+        <di:waypoint x="3343" y="1008" />
+        <di:waypoint x="3411" y="1010" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3374" y="998.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_04n3d5b" bpmnElement="Flow_04n3d5b">
+        <di:waypoint x="3511" y="1012" />
+        <di:waypoint x="3563" y="1012" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3534" y="998.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Yaoqiang-DepositChoosingCountEndLinkId" bpmnElement="DepositChoosingCountEndLinkId">
+        <dc:Bounds x="2652" y="623" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2604" y="669.16" width="134" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-DepositChoosingCountStartLinkId" bpmnElement="DepositChoosingCountStartLinkId">
+        <dc:Bounds x="1192" y="517" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1143" y="563.16" width="134" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-Gateway_1qucjaq" bpmnElement="Gateway_1qucjaq" isMarkerVisible="true">
+        <dc:Bounds x="1010" y="510" width="42" height="42" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="889" y="525" width="136" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-DepositChoosingId" bpmnElement="DepositChoosingId">
+        <dc:Bounds x="785" y="411" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="792.5" y="420.18" width="85" height="65.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-Gateway_1rdbft1" bpmnElement="Gateway_1rdbft1" isMarkerVisible="true">
+        <dc:Bounds x="1010" y="426" width="42" height="42" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="990.5" y="396" width="96" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-ErrorNoMoreDepositThrowId" bpmnElement="ErrorNoMoreDepositThrowId">
+        <dc:Bounds x="3332" y="192" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3281.5" y="238.16" width="142" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-DepositChoosingCountId" bpmnElement="DepositChoosingCountId">
+        <dc:Bounds x="3090" y="210" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3097.5" y="234.18" width="85" height="35.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-Gateway_166qpya" bpmnElement="Gateway_166qpya" isMarkerVisible="true">
+        <dc:Bounds x="3115" y="395" width="42" height="42" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3093" y="455" width="94" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-ReadAndSignContractId" bpmnElement="ReadAndSignContractId">
+        <dc:Bounds x="2870" y="380" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2882.5" y="404.18" width="75" height="35.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-DocumentPrepareId" bpmnElement="DocumentPrepareId">
+        <dc:Bounds x="2870" y="601" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2876" y="625.18" width="88" height="35.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-EndVarlificationSmsDelegate" bpmnElement="EndVarlificationSmsDelegateId">
+        <dc:Bounds x="2560" y="721" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2566" y="745.18" width="88" height="35.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-startVerificationSmsDelegateId" bpmnElement="startVerificationSmsDelegateId">
+        <dc:Bounds x="2290" y="721" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2298" y="745.18" width="84" height="35.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-FailedValidationError" bpmnElement="FailedValidationError">
+        <dc:Bounds x="1977" y="1062" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1911" y="1108.16" width="175" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-GatewayIsClientCreminalId" bpmnElement="GatewayIsClientCreminalId" isMarkerVisible="true">
+        <dc:Bounds x="1970" y="905" width="42" height="42" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1872.5" y="923" width="87" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-GatewayIsSuccessValidationId" bpmnElement="GatewayIsSuccessValidationId" isMarkerVisible="true">
+        <dc:Bounds x="1970" y="736" width="42" height="42" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1898" y="686" width="194" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-ClientParticulerValidationId" bpmnElement="ClientParticulerValidationId">
+        <dc:Bounds x="1485" y="841" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1509.5" y="850.18" width="51" height="65.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-ClientFullValidationId" bpmnElement="ClientFullValidationId">
+        <dc:Bounds x="1485" y="601" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1504.5" y="617.68" width="61" height="50.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-Gateway_0uokwlf" bpmnElement="Gateway_0uokwlf" isMarkerVisible="true">
+        <dc:Bounds x="1740" y="736" width="42" height="42" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1758" y="780" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-GatewayIsNewClient" bpmnElement="GatewayIsNewClient" isMarkerVisible="true">
+        <dc:Bounds x="1250" y="716" width="42" height="42" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1306.5" y="738" width="96" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-Activity_090nt68" bpmnElement="Activity_090nt68">
+        <dc:Bounds x="985" y="701" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1000.5" y="717.68" width="69" height="50.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-DepositListProvidingId" bpmnElement="DepositListProvidingId">
+        <dc:Bounds x="385" y="678" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="397.5" y="702.18" width="75" height="35.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-Event_1izzoac" bpmnElement="Event_1izzoac">
+        <dc:Bounds x="557" y="320" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="570" y="359.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-passportProvidingID" bpmnElement="passportProvidingID">
+        <dc:Bounds x="385" y="338" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="409.5" y="362.18" width="51" height="35.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-StartEvent_1" bpmnElement="StartEvent_1">
+        <dc:Bounds x="277" y="360" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="290" y="399.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-DepositReplenishmentId" bpmnElement="DepositReplenishmentId">
+        <dc:Bounds x="3390" y="380" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3396" y="389.18" width="88" height="65.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-ErrorNotEnougthMoneyID1" bpmnElement="ErrorNotEnougthMoneyID1">
+        <dc:Bounds x="3472" y="232" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3422" y="205.16" width="137" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-CountOfMoneyToReplanishID" bpmnElement="CountOfMoneyToReplanishID">
+        <dc:Bounds x="3750" y="380" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3755" y="396.68" width="90" height="50.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-MoneyCountVerificationId" bpmnElement="MoneyCountVerificationId">
+        <dc:Bounds x="3750" y="701" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3764.5" y="725.18" width="71" height="35.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-ErrorNotEnoughMoneyId2" bpmnElement="ErrorNotEnoughMoneyId2">
+        <dc:Bounds x="4082" y="612" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4035" y="658.16" width="131" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-SignalToFinishDepositProcessId" bpmnElement="SignalToFinishDepositProcessId">
+        <dc:Bounds x="4082" y="723" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4024.5" y="769.16" width="157" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-Event_00le6xb" bpmnElement="Event_00le6xb">
+        <dc:Bounds x="1192" y="431" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1205" y="472.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-TextAnnotation_1h5ffy4" bpmnElement="TextAnnotation_1h5ffy4">
+        <dc:Bounds x="1210" y="340" width="100" height="30" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1220" y="346.68" width="80" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Yaoqiang-Association_0o4xfoh" bpmnElement="Association_0o4xfoh">
+        <di:waypoint x="2182" y="963" />
+        <di:waypoint x="2199" y="1050" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2187.48" y="999.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Yaoqiang-ErrorNotEnoughMoneyHandleID2" bpmnElement="ErrorNotEnoughMoneyHandleID2">
+        <dc:Bounds x="3832" y="683" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3765" y="722.68" width="166" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-ErrorNotEnougthMoneyHandleID1" bpmnElement="ErrorNotEnougthMoneyHandleID1">
+        <dc:Bounds x="3472" y="362" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3519" y="365" width="87" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-ErrorPassportShouldBePresentHandleID" bpmnElement="ErrorPassportShouldBePresentHandleID">
+        <dc:Bounds x="467" y="320" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="439" y="273" width="88" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-ErrorNoMoreDepositHandleId" bpmnElement="ErrorNoMoreDepositHandleId">
+        <dc:Bounds x="3172" y="192" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3152" y="162" width="72" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_0uytd33" bpmnElement="Flow_0uytd33">
+        <di:waypoint x="1052" y="531" />
+        <di:waypoint x="1192" y="533" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="923" y="514.18" width="398" height="35.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_0wugmfv" bpmnElement="Flow_0wugmfv">
+        <di:waypoint x="1031" y="468" />
+        <di:waypoint x="1031" y="510" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="873.5" y="471.18" width="315" height="35.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_0nq1guq" bpmnElement="Flow_0nq1guq">
+        <di:waypoint x="1052" y="447" />
+        <di:waypoint x="1192" y="447" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1116" y="429" width="15" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_0475by8" bpmnElement="Flow_0475by8">
+        <di:waypoint x="885" y="451" />
+        <di:waypoint x="1010" y="447" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="944.5" y="438.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_0cvolxq" bpmnElement="Flow_0cvolxq">
+        <di:waypoint x="3204" y="208" />
+        <di:waypoint x="3332" y="208" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3265" y="197.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_0d8o8yh" bpmnElement="Flow_0d8o8yh">
+        <di:waypoint x="3090" y="260" />
+        <di:waypoint x="835" y="260" />
+        <di:waypoint x="835" y="411" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1884" y="249.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_004awq8" bpmnElement="Flow_004awq8">
+        <di:waypoint x="3136" y="395" />
+        <di:waypoint x="3136" y="290" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3127" y="332.18" width="18" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_19xbd5m" bpmnElement="Flow_19xbd5m">
+        <di:waypoint x="3157" y="416" />
+        <di:waypoint x="3390" y="420" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3207" y="400.18" width="133" height="35.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_0zedlge" bpmnElement="Flow_0zedlge">
+        <di:waypoint x="2970" y="420" />
+        <di:waypoint x="3115" y="416" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3039.5" y="407.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_16zxjqc" bpmnElement="Flow_16zxjqc">
+        <di:waypoint x="2920" y="601" />
+        <di:waypoint x="2920" y="460" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2917" y="520.18" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_1puubfd" bpmnElement="Flow_1puubfd">
+        <di:waypoint x="2684" y="639" />
+        <di:waypoint x="2870" y="641" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2774" y="629.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_1d6b1cf" bpmnElement="Flow_1d6b1cf">
+        <di:waypoint x="2660" y="761" />
+        <di:waypoint x="2920" y="761" />
+        <di:waypoint x="2920" y="681" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2827" y="750.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_1qxlux1" bpmnElement="Flow_1qxlux1">
+        <di:waypoint x="2390" y="761" />
+        <di:waypoint x="2560" y="761" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2472" y="750.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_05ty2ug" bpmnElement="Flow_05ty2ug">
+        <di:waypoint x="2225" y="924" />
+        <di:waypoint x="2357" y="924" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2288" y="918.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_0sbmzso" bpmnElement="Flow_0sbmzso">
+        <di:waypoint x="1993" y="945" />
+        <di:waypoint x="1993" y="1062" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1959.5" y="985.68" width="67" height="35.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_1ayt4rg" bpmnElement="Flow_1ayt4rg">
+        <di:waypoint x="2011" y="925" />
+        <di:waypoint x="2125" y="925" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2058" y="907" width="17" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_1a8srxs" bpmnElement="Flow_1a8srxs">
+        <di:waypoint x="2012" y="757" />
+        <di:waypoint x="2290" y="761" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2113.5" y="741.18" width="75" height="35.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_1wjuwcz" bpmnElement="Flow_1wjuwcz">
+        <di:waypoint x="1991" y="778" />
+        <di:waypoint x="1991" y="905" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1988" y="831.18" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_058wao2" bpmnElement="Flow_058wao2">
+        <di:waypoint x="1782" y="757" />
+        <di:waypoint x="1970" y="757" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1873" y="746.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_1tbjlcm" bpmnElement="Flow_1tbjlcm">
+        <di:waypoint x="1585" y="881" />
+        <di:waypoint x="1765" y="881" />
+        <di:waypoint x="1765" y="774" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1725.5" y="870.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_1pcjgo2" bpmnElement="Flow_1pcjgo2">
+        <di:waypoint x="1585" y="641" />
+        <di:waypoint x="1765" y="641" />
+        <di:waypoint x="1765" y="740" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1721.5" y="630.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_1lhhoew" bpmnElement="Flow_1lhhoew">
+        <di:waypoint x="1275" y="754" />
+        <di:waypoint x="1275" y="881" />
+        <di:waypoint x="1485" y="881" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1272.5" y="863.18" width="88" height="35.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_0m1b2nx" bpmnElement="Flow_0m1b2nx">
+        <di:waypoint x="1275" y="720" />
+        <di:waypoint x="1275" y="641" />
+        <di:waypoint x="1485" y="641" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1331.5" y="630.68" width="18" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_1xvnetq" bpmnElement="Flow_1xvnetq">
+        <di:waypoint x="1085" y="741" />
+        <di:waypoint x="1250" y="737" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1164.5" y="728.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_0bogpft" bpmnElement="Flow_0bogpft">
+        <di:waypoint x="1031" y="552" />
+        <di:waypoint x="1031" y="701" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1022" y="616.18" width="18" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_04wawef" bpmnElement="Flow_04wawef">
+        <di:waypoint x="485" y="718" />
+        <di:waypoint x="835" y="718" />
+        <di:waypoint x="835" y="491" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="770.5" y="707.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_1i1ac5c" bpmnElement="Flow_1i1ac5c">
+        <di:waypoint x="499" y="336" />
+        <di:waypoint x="557" y="336" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="525" y="325.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_0pcc334" bpmnElement="Flow_0pcc334">
+        <di:waypoint x="435" y="418" />
+        <di:waypoint x="435" y="678" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="432" y="537.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_0ue1bl3" bpmnElement="Flow_0ue1bl3">
+        <di:waypoint x="309" y="376" />
+        <di:waypoint x="385" y="378" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="344" y="366.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_1k6are7" bpmnElement="Flow_1k6are7">
+        <di:waypoint x="3488" y="362" />
+        <di:waypoint x="3488" y="264" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3485" y="302.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_0mkkuur" bpmnElement="Flow_0mkkuur">
+        <di:waypoint x="3490" y="420" />
+        <di:waypoint x="3750" y="420" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3617" y="409.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_1jt43yy" bpmnElement="Flow_1jt43yy">
+        <di:waypoint x="3800" y="460" />
+        <di:waypoint x="3800" y="701" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3797" y="570.18" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_0kboy1c" bpmnElement="Flow_0kboy1c">
+        <di:waypoint x="3864" y="699" />
+        <di:waypoint x="3890" y="640" />
+        <di:waypoint x="4087.4169947557416" y="640" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3943.21" y="629.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Flow_0l5mehb" bpmnElement="Flow_0l5mehb">
+        <di:waypoint x="3850" y="741" />
+        <di:waypoint x="4082" y="739" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3963" y="729.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Association_1huqt8q" bpmnElement="Association_1huqt8q">
+        <di:waypoint x="815.5022156573117" y="411" />
+        <di:waypoint x="690.7163958641064" y="155" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="750.11" y="272.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Association_1cc9sgv" bpmnElement="Association_1cc9sgv">
+        <di:waypoint x="1216" y="433" />
+        <di:waypoint x="1252" y="370" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1235.46" y="392.51" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Yaoqiang-TextAnnotation_03hsn1g" bpmnElement="TextAnnotation_03hsn1g">
+        <dc:Bounds x="270" y="80" width="120" height="90" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="270" y="116.68" width="386" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-TextAnnotation_01ddrie" bpmnElement="TextAnnotation_01ddrie">
+        <dc:Bounds x="210" y="700" width="140" height="70" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="210" y="719.18" width="183" height="35.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-TextAnnotation_1vz3fsb" bpmnElement="TextAnnotation_1vz3fsb">
+        <dc:Bounds x="610" y="70" width="120" height="85" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="610" y="96.68" width="156" height="35.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-TextAnnotation_050f7ck" bpmnElement="TextAnnotation_050f7ck">
+        <dc:Bounds x="760" y="720" width="99.99160407852604" height="112.8491727536001" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="760" y="760.61" width="257" height="35.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-TextAnnotation_0sd8xf5" bpmnElement="TextAnnotation_0sd8xf5">
+        <dc:Bounds x="1660" y="450" width="180" height="60" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1660" y="471.68" width="411" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-TextAnnotation_07bim7o" bpmnElement="TextAnnotation_07bim7o">
+        <dc:Bounds x="1190" y="920" width="160" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1190" y="944.18" width="208" height="35.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-TextAnnotation_1ksded5" bpmnElement="TextAnnotation_1ksded5">
+        <dc:Bounds x="1770" y="1136" width="150" height="44" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1770" y="1149.68" width="182" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-TextAnnotation_1ib82ip" bpmnElement="TextAnnotation_1ib82ip">
+        <dc:Bounds x="2140" y="1050" width="130" height="70" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2140" y="1069.18" width="171" height="35.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-TextAnnotation_0l17rz5" bpmnElement="TextAnnotation_0l17rz5">
+        <dc:Bounds x="2230" y="620" width="99.98026292505664" height="41.76355872751747" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2230" y="632.57" width="108" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-TextAnnotation_1nu909h" bpmnElement="TextAnnotation_1nu909h">
+        <dc:Bounds x="2940" y="98" width="159.9905712356984" height="98.35252605500769" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2940" y="123.86" width="216" height="50.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-TextAnnotation_0uemr2w" bpmnElement="TextAnnotation_0uemr2w">
+        <dc:Bounds x="3040" y="710" width="190" height="100" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3040" y="736.68" width="307" height="50.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-TextAnnotation_1el7si5" bpmnElement="TextAnnotation_1el7si5">
+        <dc:Bounds x="2720" y="290" width="99.99918981110896" height="54.64480874316939" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2720" y="309.01" width="175" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-TextAnnotation_05nmami" bpmnElement="TextAnnotation_05nmami">
+        <dc:Bounds x="3820" y="270" width="140" height="60" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3820" y="291.68" width="264" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-TextAnnotation_0zj5k8z" bpmnElement="TextAnnotation_0zj5k8z">
+        <dc:Bounds x="3510" y="780" width="139.99264739280522" height="84.56659619450318" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3510" y="806.47" width="263" height="35.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Yaoqiang-TextAnnotation_1fblng1" bpmnElement="TextAnnotation_1fblng1">
+        <dc:Bounds x="4010" y="810" width="159.9781125090843" height="69.74856999661404" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4010" y="829.06" width="182" height="35.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Yaoqiang-Association_196ljbl" bpmnElement="Association_196ljbl">
+        <di:waypoint x="3093.398058252427" y="210" />
+        <di:waypoint x="3077.0873786407765" y="196" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3082.24" y="192.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Association_13kmgu2" bpmnElement="Association_13kmgu2">
+        <di:waypoint x="2870" y="385.8333333333334" />
+        <di:waypoint x="2810.243902439024" y="345" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2837.12" y="355.1" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Association_0wyzcg3" bpmnElement="Association_0wyzcg3">
+        <di:waypoint x="2970" y="668.6744186046512" />
+        <di:waypoint x="3044.6638655462184" y="710" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3004.33" y="679.02" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Association_19gq5zy" bpmnElement="Association_19gq5zy">
+        <di:waypoint x="2320" y="721" />
+        <di:waypoint x="2290.5" y="662" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2302.25" y="681.18" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Association_1ab4e7t" bpmnElement="Association_1ab4e7t">
+        <di:waypoint x="1978.9246957827902" y="1085.608272549843" />
+        <di:waypoint x="1885.7" y="1136" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1929.31" y="1100.49" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Association_0a3iie6" bpmnElement="Association_0a3iie6">
+        <di:waypoint x="1485" y="895.9056603773585" />
+        <di:waypoint x="1350" y="936.1509433962265" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1414.5" y="905.71" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Association_01qh2ko" bpmnElement="Association_01qh2ko">
+        <di:waypoint x="1585" y="603.5581395348837" />
+        <di:waypoint x="1709.9378881987577" y="510" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1644.47" y="546.46" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Association_1ew6hmn" bpmnElement="Association_1ew6hmn">
+        <di:waypoint x="985" y="748.8888888888889" />
+        <di:waypoint x="860" y="768.6111111111111" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="919.5" y="748.43" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Association_1s3vmsa" bpmnElement="Association_1s3vmsa">
+        <di:waypoint x="385" y="723.483870967742" />
+        <di:waypoint x="350" y="727.3225806451613" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="364.5" y="715.09" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Association_0rg9nqs" bpmnElement="Association_0rg9nqs">
+        <di:waypoint x="418.399209486166" y="338" />
+        <di:waypoint x="348.67588932806325" y="170" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="380.54" y="243.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Association_1tlkwmy" bpmnElement="Association_1tlkwmy">
+        <di:waypoint x="3830" y="380" />
+        <di:waypoint x="3867.5" y="330" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3845.75" y="344.68" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Association_1vinjp3" bpmnElement="Association_1vinjp3">
+        <di:waypoint x="3750" y="759.5227272727273" />
+        <di:waypoint x="3650" y="796.5681818181819" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3697" y="767.73" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Yaoqiang-Association_1h1t65p" bpmnElement="Association_1h1t65p">
+        <di:waypoint x="4096.7958772884695" y="754.9546259277777" />
+        <di:waypoint x="4092.6415094339623" y="810" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4091.72" y="772.16" width="6" height="20.63" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
